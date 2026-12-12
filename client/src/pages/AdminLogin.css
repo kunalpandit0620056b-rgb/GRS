@@ -1,0 +1,501 @@
+/* =========================================
+   ADMIN LOGIN
+========================================= */
+
+.admin-bg {
+  min-height: 100vh;
+  width: 100%;
+
+  position: relative;
+  overflow: hidden;
+
+  padding: 25px;
+   background: linear-gradient(
+    190deg,
+    #07038b,
+    #42a5f5,
+    #121592
+  );
+}
+
+/* Soft background circles */
+
+.admin-bg::before,
+.admin-bg::after {
+  content: "";
+
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.admin-bg::before {
+  width: 350px;
+  height: 350px;
+
+  top: -180px;
+  right: -120px;
+
+  border: 1px solid rgba(25, 118, 210, 0.08);
+}
+
+.admin-bg::after {
+  width: 280px;
+  height: 280px;
+
+  bottom: -150px;
+  left: -100px;
+
+  background: rgba(25, 118, 210, 0.035);
+}
+
+/* =========================================
+   MAIN CARD
+========================================= */
+
+.admin-card {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 440px;
+
+   background: linear-gradient(
+    40deg,
+    #ffffff,
+    #e1e2ff
+   
+  );
+
+  border: 1px solid #e5ebf3;
+
+  border-radius: 22px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 20px 60px rgba(26, 61, 100, 0.10),
+    0 4px 15px rgba(26, 61, 100, 0.04);
+
+  animation: adminCardIn 0.6s ease forwards;
+}
+
+@keyframes adminCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Blue top line */
+
+.admin-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: linear-gradient(
+    90deg,
+    #1565c0,
+    #42a5f5,
+    #1565c0
+  );
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.admin-header {
+  padding: 30px 25px 20px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #0080ff 0%,
+      #ffffff 100%
+    );
+
+  border-bottom: 1px solid #edf1f6;
+}
+
+/* Shield */
+
+.shield-icon {
+  width: 68px;
+  height: 68px;
+
+  margin: 0 auto 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+
+  color: #1976d2;
+
+  background: #edf6ff;
+
+  border: 1px solid #d7eafb;
+
+  font-size: 29px;
+
+  box-shadow:
+    0 10px 25px rgba(25, 118, 210, 0.10);
+
+  animation: shieldFloat 3s ease-in-out infinite;
+}
+
+@keyframes shieldFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.admin-header h2 {
+  margin: 0;
+
+  color: #172b43;
+
+  font-size: 26px;
+
+  font-weight: 750;
+
+  letter-spacing: -0.5px;
+}
+
+.admin-header p {
+  margin: 6px 0 0;
+
+  color: #000000;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+.admin-body {
+  padding: 25px 30px 22px;
+}
+
+/* =========================================
+   RESTRICTED ACCESS
+========================================= */
+
+.admin-body .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 15px !important;
+
+  color: #1976d2 !important;
+
+  background: #edf6ff !important;
+
+  border: 1px solid #d5e9fa;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  box-shadow: none;
+}
+
+/* =========================================
+   FORM LABEL
+========================================= */
+
+.admin-body .form-label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #26384d;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+/* =========================================
+   INPUT
+========================================= */
+
+.admin-body .form-control {
+  height: 46px;
+
+  padding: 0 14px;
+
+  border-radius: 10px;
+
+  border: 1px solid #dfe6ef;
+
+  background: #fbfcfe;
+
+  color: #26384d;
+
+  font-size: 13px;
+
+  box-shadow: none;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.admin-body .form-control::placeholder {
+  color: #a0acbb;
+}
+
+.admin-body .form-control:hover {
+  border-color: #c8d8e9;
+
+  background: #ffffff;
+}
+
+.admin-body .form-control:focus {
+  border-color: #4a9de8;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(25, 118, 210, 0.08);
+
+  outline: none;
+}
+
+/* =========================================
+   PASSWORD GROUP
+========================================= */
+
+.admin-body .input-group {
+  border-radius: 10px;
+}
+
+.admin-body .input-group .form-control {
+  border-right: none;
+
+  border-radius: 10px 0 0 10px;
+}
+
+.admin-body .input-group-text {
+  width: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #dfe6ef;
+
+  border-left: none;
+
+  border-radius: 0 10px 10px 0;
+
+  background: #fbfcfe;
+
+  color: #8997a8;
+
+  transition: 0.25s ease;
+}
+
+.admin-body .input-group-text:hover {
+  color: #1976d2;
+
+  background: #f3f8fd;
+}
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.admin-btn {
+  position: relative;
+
+  height: 48px;
+
+  border: none !important;
+
+  border-radius: 10px !important;
+
+  background: linear-gradient(
+    135deg,
+    #1976d2,
+    #1565c0
+  ) !important;
+
+  color: #ffffff !important;
+
+  font-size: 13px !important;
+
+  font-weight: 600 !important;
+
+  letter-spacing: 0.2px;
+
+  box-shadow:
+    0 8px 20px rgba(25, 118, 210, 0.20);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.admin-btn:hover {
+  transform: translateY(-2px);
+
+  background: linear-gradient(
+    135deg,
+    #1565c0,
+    #0d47a1
+  ) !important;
+
+  box-shadow:
+    0 12px 26px rgba(25, 118, 210, 0.28);
+}
+
+.admin-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   LINKS
+========================================= */
+
+.admin-body a {
+  color: #1976d2 !important;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  transition: 0.2s ease;
+}
+
+.admin-body a:hover {
+  color: #0d47a1 !important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.admin-body .text-secondary {
+  color: #434343 !important;
+
+  font-size: 10px !important;
+}
+
+/* =========================================
+   SECURITY LINE
+========================================= */
+
+.admin-body::after {
+  content: "SECURE ADMINISTRATOR AUTHENTICATION";
+
+  display: block;
+
+  margin-top: 16px;
+
+  text-align: center;
+
+  color: #1c1c1c;
+
+  font-size: 8px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .admin-bg {
+    padding: 15px;
+  }
+
+  .admin-card {
+    max-width: 420px;
+
+    border-radius: 18px;
+  }
+
+  .admin-header {
+    padding: 25px 20px 18px;
+  }
+
+  .admin-body {
+    padding: 22px 20px 20px;
+  }
+
+  .shield-icon {
+    width: 58px;
+    height: 58px;
+
+    font-size: 25px;
+  }
+
+  .admin-header h2 {
+    font-size: 23px;
+  }
+}
+
+/* Small height laptops */
+
+@media (max-height: 700px) {
+
+  .admin-bg {
+    padding: 15px;
+  }
+
+  .admin-header {
+    padding: 20px 25px 15px;
+  }
+
+  .shield-icon {
+    width: 55px;
+    height: 55px;
+
+    margin-bottom: 9px;
+  }
+
+  .admin-body {
+    padding: 18px 28px 15px;
+  }
+
+  .admin-body .mb-4 {
+    margin-bottom: 14px !important;
+  }
+
+  .admin-body .mt-5 {
+    margin-top: 20px !important;
+  }
+}

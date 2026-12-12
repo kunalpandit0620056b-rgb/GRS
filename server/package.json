@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.4",
+    "nodemailer": "^9.0.3",
+    "nodemon": "^3.1.14"
+  },
+  "name": "server",
+  "version": "1.0.0",
+  "description": "create a folder name =>grs\r # step 2- \r create a react project with botstrap, axios,react-router-dom\r ## step-3\r create server folder for handle the backend in the parent folder grs\r # server\r 1. initialize the node app using npm init -y\r 2. install all require packages.\r ## Express\r Use for logic and creating REST API's",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

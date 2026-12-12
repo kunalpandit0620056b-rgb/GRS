@@ -1,0 +1,440 @@
+/* =========================================
+   DISCUSSION MANAGEMENT
+========================================= */
+
+.discussion-management {
+  width: 100%;
+  min-height: 100%;
+
+  padding: 2px 0 25px;
+
+  color: #26384d;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.discussion-management > h2 {
+  position: relative;
+
+  margin: 0 0 20px;
+
+  padding: 20px 22px;
+
+  color: #172b4d;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f7faff
+    );
+
+  border: 1px solid #e5ebf3;
+
+  border-radius: 16px;
+
+  font-size: 22px;
+
+  font-weight: 750;
+
+  letter-spacing: -0.3px;
+
+  box-shadow:
+    0 5px 20px rgba(30, 60, 100, 0.06);
+}
+
+.discussion-management > h2::after {
+  content: "Manage student questions and provide official responses";
+
+  display: block;
+
+  margin-top: 5px;
+
+  color: #8b99aa;
+
+  font-size: 10px;
+
+  font-weight: 400;
+
+  letter-spacing: 0;
+}
+
+/* =========================================
+   NO DATA
+========================================= */
+
+.no-data {
+  min-height: 180px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  color: #8997a8;
+
+  background: #ffffff;
+
+  border: 1px solid #e5ebf3;
+
+  border-radius: 15px;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  box-shadow:
+    0 5px 20px rgba(30, 60, 100, 0.05);
+}
+
+/* =========================================
+   DISCUSSION CARD
+========================================= */
+
+.discussion-card {
+  position: relative;
+
+  margin-bottom: 16px;
+
+  padding: 21px 23px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4ebf3;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 5px 20px rgba(30, 60, 100, 0.055);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Blue top accent */
+
+.discussion-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #1976d2,
+      #5b8def,
+      #7c6ff2
+    );
+}
+
+.discussion-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #d7e4f3;
+
+  box-shadow:
+    0 10px 28px rgba(30, 70, 120, 0.09);
+}
+
+/* =========================================
+   SUBJECT
+========================================= */
+
+.discussion-card h3 {
+  margin: 0 0 17px;
+
+  padding-bottom: 13px;
+
+  color: #172b4d;
+
+  border-bottom: 1px solid #edf1f6;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+/* =========================================
+   INFORMATION
+========================================= */
+
+.discussion-card p {
+  margin: 9px 0;
+
+  color: #718096;
+
+  font-size: 11.5px;
+
+  line-height: 1.55;
+}
+
+.discussion-card p strong {
+  display: inline-block;
+
+  min-width: 78px;
+
+  color: #34465c;
+
+  font-weight: 650;
+}
+
+/* =========================================
+   QUESTION
+========================================= */
+
+.discussion-card p:nth-of-type(3) {
+  margin-top: 15px;
+
+  padding: 13px 15px;
+
+  color: #526277;
+
+  background: #f7faff;
+
+  border: 1px solid #e8eef6;
+
+  border-radius: 9px;
+
+  line-height: 1.7;
+}
+
+.discussion-card p:nth-of-type(3) strong {
+  color: #1976d2;
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.discussion-card .answered,
+.discussion-card .pending {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 68px;
+
+  margin-left: 5px;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  text-transform: capitalize;
+}
+
+/* Answered */
+
+.discussion-card .answered {
+  color: #147d55;
+
+  background: #e8f8f1;
+
+  border: 1px solid #c9efdf;
+}
+
+/* Pending */
+
+.discussion-card .pending {
+  color: #a86d00;
+
+  background: #fff7df;
+
+  border: 1px solid #f3e2ae;
+}
+
+/* =========================================
+   ANSWER AREA
+========================================= */
+
+.discussion-card textarea {
+  width: 100%;
+
+  min-height: 100px;
+
+  margin-top: 10px;
+
+  padding: 12px 14px;
+
+  resize: vertical;
+
+  color: #34465c;
+
+  background: #fbfcfe;
+
+  border: 1px solid #dce5ef;
+
+  border-radius: 10px;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 11.5px;
+
+  line-height: 1.6;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.discussion-card textarea::placeholder {
+  color: #a4afbd;
+}
+
+.discussion-card textarea:hover {
+  background: #ffffff;
+
+  border-color: #c8d7e8;
+}
+
+.discussion-card textarea:focus {
+  background: #ffffff;
+
+  border-color: #438ee8;
+
+  box-shadow:
+    0 0 0 3px rgba(25, 118, 210, 0.08);
+}
+
+/* =========================================
+   ANSWER BUTTON
+========================================= */
+
+.answer-btn {
+  height: 40px;
+
+  margin-top: 12px;
+
+  padding: 0 18px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1976d2,
+      #426fe8
+    );
+
+  font-size: 11px;
+
+  font-weight: 650;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 16px rgba(25, 118, 210, 0.18);
+
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+.answer-btn:hover {
+  transform: translateY(-2px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #1565c0,
+      #345ed5
+    );
+
+  box-shadow:
+    0 9px 20px rgba(25, 118, 210, 0.26);
+}
+
+.answer-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   ANSWERED CARD
+========================================= */
+
+.discussion-card:has(.answered)::before {
+  background:
+    linear-gradient(
+      90deg,
+      #20a06a,
+      #43c58b
+    );
+}
+
+.discussion-card:has(.answered) {
+  border-color: #e1eee8;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .discussion-management > h2 {
+    padding: 17px 18px;
+
+    font-size: 19px;
+  }
+
+  .discussion-management > h2::after {
+    font-size: 9px;
+  }
+
+  .discussion-card {
+    padding: 18px;
+  }
+
+  .discussion-card h3 {
+    font-size: 15px;
+  }
+
+}
+
+@media (max-width: 500px) {
+
+  .discussion-card {
+    padding: 16px;
+  }
+
+  .discussion-card p strong {
+    min-width: 65px;
+  }
+
+  .discussion-card textarea {
+    min-height: 90px;
+  }
+
+  .answer-btn {
+    width: 100%;
+  }
+
+}

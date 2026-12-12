@@ -1,0 +1,436 @@
+/* ==============================
+   My Complaints Page
+============================== */
+
+.my-complaints-page{
+
+    width:100%;
+    min-height:100vh;
+
+    padding:30px;
+
+    background:#eef2f7;
+
+}
+
+
+
+/* ==============================
+   Main White Card
+============================== */
+
+.my-complaints-card{
+
+    width:100%;
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.08);
+
+}
+
+
+
+/* Heading */
+
+.my-complaints-card h2{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#1d3557;
+
+    margin-bottom:8px;
+
+}
+
+
+
+.my-complaints-card p{
+
+    font-size:16px;
+
+    color:#666;
+
+    margin-bottom:25px;
+
+}
+
+
+
+/* ==============================
+   No Complaint Found
+============================== */
+
+
+.no-data{
+
+    width:100%;
+
+    padding:45px 20px;
+
+    text-align:center;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#777;
+
+    background:#f8f9fa;
+
+    border-radius:12px;
+
+}
+
+
+
+/* ==============================
+   Table Design
+============================== */
+
+
+.complaint-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:#fff;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+}
+
+
+
+/* Table Header */
+
+.complaint-table thead{
+
+    background:#1f6dff;
+
+    color:white;
+
+}
+
+
+
+.complaint-table th{
+
+    padding:15px 14px;
+
+    text-align:left;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+}
+
+
+
+/* Table Body */
+
+
+.complaint-table td{
+
+    padding:14px;
+
+    font-size:14px;
+
+    color:#444;
+
+    border-bottom:1px solid #eee;
+
+    vertical-align:middle;
+
+}
+
+
+
+/* Row Hover */
+
+
+.complaint-table tbody tr{
+
+    transition:0.3s;
+
+}
+
+
+
+.complaint-table tbody tr:hover{
+
+    background:#f5f8ff;
+
+}
+
+
+
+/* Last Row Border Remove */
+
+
+.complaint-table tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+
+
+/* Description Column */
+
+
+.complaint-table td:nth-child(5){
+
+    max-width:260px;
+
+    line-height:1.5;
+
+}
+
+
+
+/* ==============================
+   Status Badge Common
+============================== */
+
+
+.status{
+
+    display:inline-block;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    text-align:center;
+
+    min-width:90px;
+
+}
+/* ==============================
+   Status Colors
+============================== */
+
+
+/* Pending */
+
+.pending{
+
+    background:#fff3cd;
+
+    color:#856404;
+
+    border:1px solid #ffe69c;
+
+}
+
+
+
+/* Closed */
+
+.closed{
+
+    background:#d1e7dd;
+
+    color:#0f5132;
+
+    border:1px solid #a3cfbb;
+
+}
+
+
+
+/* Not Processed */
+
+.notprocessed{
+
+    background:#f8d7da;
+
+    color:#842029;
+
+    border:1px solid #f1aeb5;
+
+}
+
+
+
+/* ==============================
+   Document Link
+============================== */
+
+
+.complaint-table a{
+
+    display:inline-block;
+
+    padding:6px 14px;
+
+    background:#1f6dff;
+
+    color:white;
+
+    border-radius:7px;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+.complaint-table a:hover{
+
+    background:#174fc6;
+
+    color:white;
+
+}
+
+
+
+/* ==============================
+   Table Wrapper Effect
+============================== */
+
+
+.my-complaints-card{
+
+    overflow:hidden;
+
+}
+
+
+
+/* ==============================
+   Responsive Design
+============================== */
+
+
+@media(max-width:1200px){
+
+
+    .complaint-table{
+
+        display:block;
+
+        overflow-x:auto;
+
+        white-space:nowrap;
+
+    }
+
+
+}
+
+
+
+
+@media(max-width:768px){
+
+
+    .my-complaints-page{
+
+        padding:20px;
+
+    }
+
+
+
+    .my-complaints-card{
+
+        padding:20px;
+
+        border-radius:14px;
+
+    }
+
+
+
+    .my-complaints-card h2{
+
+        font-size:24px;
+
+    }
+
+
+
+    .my-complaints-card p{
+
+        font-size:14px;
+
+    }
+
+
+
+    .complaint-table th{
+
+        font-size:13px;
+
+        padding:12px;
+
+    }
+
+
+
+    .complaint-table td{
+
+        font-size:13px;
+
+        padding:12px;
+
+    }
+
+
+}
+
+
+
+@media(max-width:480px){
+
+
+    .my-complaints-page{
+
+        padding:15px;
+
+    }
+
+
+
+    .my-complaints-card{
+
+        padding:15px;
+
+    }
+
+
+
+    .my-complaints-card h2{
+
+        font-size:22px;
+
+    }
+
+
+}

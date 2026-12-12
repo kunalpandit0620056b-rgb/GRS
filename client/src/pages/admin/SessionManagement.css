@@ -1,0 +1,75 @@
+.session-header{
+    display:flex;
+}
+.session-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.session-header h2{
+    margin:0;
+    font-weight:700;
+}
+
+.session-header p{
+    color:#666;
+}
+
+.search-box{
+    width:350px;
+}
+
+.table{
+    background:#fff;
+}
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.college-modal{
+    width:500px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    animation:popup .25s;
+}
+
+@keyframes popup{
+
+from{
+transform:scale(.8);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+.modal-header,
+.modal-footer{
+    padding:18px;
+    border-bottom:1px solid #ddd;
+}
+
+.modal-body{
+    padding:20px;
+}
+
+.modal-footer{
+    border:none;
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+}

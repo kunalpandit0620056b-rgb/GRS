@@ -1,0 +1,20 @@
+.college-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.search-box{
+width:350px;
+margin-bottom:20px;
+}
+
+.table{
+background:white;
+}
+
+.table td,
+.table th{
+vertical-align:middle;
+}
