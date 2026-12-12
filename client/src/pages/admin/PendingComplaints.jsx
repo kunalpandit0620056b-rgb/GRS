@@ -127,13 +127,13 @@ function PendingComplaints() {
           onClick={fetchComplaints}
           disabled={loading || updating}
         >
-          â†» Refresh
+          ↻ Refresh
         </button>
       </div>
 
       <div className="pc-stats">
         <div className="pc-stat-card">
-          <div className="pc-stat-icon">ðŸ“‹</div>
+          <div className="pc-stat-icon">📋</div>
           <div>
             <p>Pending Complaints</p>
             <h3>{complaints.length}</h3>
@@ -141,7 +141,7 @@ function PendingComplaints() {
         </div>
 
         <div className="pc-stat-card">
-          <div className="pc-stat-icon">ðŸ”</div>
+          <div className="pc-stat-icon">	🔍</div>
           <div>
             <p>Matching Results</p>
             <h3>{filteredComplaints.length}</h3>
@@ -241,7 +241,7 @@ function PendingComplaints() {
                 disabled={updating}
                 onClick={() => setSelectedComplaint(null)}
               >
-                Ã—
+                ×
               </button>
             </div>
 
@@ -297,7 +297,7 @@ function PendingComplaints() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  View Attached Document â†—
+                  View Attached Document ↗
                 </a>
               </div>
             )}

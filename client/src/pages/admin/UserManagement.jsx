@@ -159,13 +159,13 @@ function UserManagement({ blockedOnly = false }) {
           onClick={fetchUsers}
           disabled={loading || Boolean(updatingId)}
         >
-          â†» Refresh
+          ↻ Refresh
         </button>
       </div>
 
       <div className="um-stats">
         <div className="um-stat-card">
-          <div className="um-stat-icon">ðŸ‘¥</div>
+          <div className="um-stat-icon">👥</div>
           <div>
             <p>{blockedOnly ? "Blocked Users" : "Total Users"}</p>
             <h3>{users.length}</h3>
@@ -174,7 +174,7 @@ function UserManagement({ blockedOnly = false }) {
 
         {!blockedOnly && (
           <div className="um-stat-card">
-            <div className="um-stat-icon">âœ“</div>
+            <div className="um-stat-icon">✓</div>
             <div>
               <p>Active Users</p>
               <h3>{activeCount}</h3>
@@ -183,7 +183,7 @@ function UserManagement({ blockedOnly = false }) {
         )}
 
         <div className="um-stat-card">
-          <div className="um-stat-icon">ðŸ”’</div>
+          <div className="um-stat-icon">	🔍</div>
           <div>
             <p>{blockedOnly ? "Matching Results" : "Blocked Users"}</p>
             <h3>{blockedOnly ? filteredUsers.length : blockedCount}</h3>
@@ -292,7 +292,7 @@ function UserManagement({ blockedOnly = false }) {
                 disabled={Boolean(updatingId)}
                 onClick={() => setSelectedUser(null)}
               >
-                Ã—
+                ×
               </button>
             </div>
 

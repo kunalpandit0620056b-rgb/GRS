@@ -119,13 +119,13 @@ function ClosedComplaints() {
           onClick={fetchComplaints}
           disabled={loading || deleting}
         >
-          â†» Refresh
+          ↻ Refresh
         </button>
       </div>
 
       <div className="pc-stats">
         <div className="pc-stat-card">
-          <div className="pc-stat-icon">âœ…</div>
+          <div className="pc-stat-icon">✓</div>
           <div>
             <p>Closed Complaints</p>
             <h3>{complaints.length}</h3>
@@ -133,7 +133,7 @@ function ClosedComplaints() {
         </div>
 
         <div className="pc-stat-card">
-          <div className="pc-stat-icon">ðŸ”</div>
+          <div className="pc-stat-icon">	🔍</div>
           <div>
             <p>Matching Results</p>
             <h3>{filteredComplaints.length}</h3>
@@ -230,7 +230,7 @@ function ClosedComplaints() {
                 disabled={deleting}
                 onClick={() => setSelectedComplaint(null)}
               >
-                Ã—
+                ×
               </button>
             </div>
 
@@ -286,7 +286,7 @@ function ClosedComplaints() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  View Attached Document â†—
+                  View Attached Document ↗
                 </a>
               </div>
             )}
