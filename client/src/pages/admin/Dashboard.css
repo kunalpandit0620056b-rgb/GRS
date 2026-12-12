@@ -308,105 +308,98 @@
     color:#fff;
 }
 
-/* ================= Responsive ================= */
 
-@media (max-width:1100px){
+/* ================= Sidebar Overlay ================= */
 
-    .dashboard-cards{
-
-        justify-content:center;
-
-    }
-
+.sidebar-overlay {
+  display: none;
 }
 
-@media (max-width:900px){
+/* ================= Responsive Dashboard ================= */
 
-    .main-content{
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 90px;
+    width: calc(100% - 90px);
+    padding: 20px;
+  }
 
-        margin-left:90px;
-
-        width:calc(100% - 90px);
-
-        padding:20px;
-
-    }
-
-    .dashboard-card{
-
-        width:220px;
-
-    }
-
+  .dashboard-card {
+    width: 220px;
+  }
 }
 
-@media (max-width:768px){
+@media (max-width: 768px) {
+  .main-content,
+  .main-content.expanded {
+    margin-left: 0;
+    width: 100%;
+    padding: 12px;
+  }
 
-    .main-content{
+  .top-navbar {
+    flex-direction: row;
+    height: auto;
+    min-height: 65px;
+    gap: 10px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    top: 0;
+  }
 
-        margin-left:0;
+  .nav-left {
+    gap: 10px;
+  }
 
-        width:100%;
+  .nav-left h2,
+  .nav-left h3 {
+    font-size: 17px;
+  }
 
-        padding:15px;
+  .nav-right {
+    gap: 10px;
+  }
 
-    }
+  .date-time {
+    display: none;
+  }
 
-    .top-navbar{
+  .admin-info {
+    display: none;
+  }
 
-        flex-direction:column;
+  .profile-icon {
+    font-size: 35px;
+  }
 
-        height:auto;
+  .dashboard-header h2 {
+    font-size: 23px;
+  }
 
-        gap:15px;
+  .dashboard-header p {
+    font-size: 13px;
+  }
 
-        padding:20px;
+  .dashboard-cards {
+    justify-content: center;
+    gap: 15px;
+  }
 
-    }
+  .dashboard-card {
+    width: 100%;
+    max-width: 320px;
+  }
 
-    .dashboard-cards{
+  .user-dashboard {
+    padding: 18px;
+  }
 
-        justify-content:center;
-
-    }
-
-    .dashboard-card{
-
-        width:100%;
-
-        max-width:320px;
-
-    }
-
-}
-
-/* ================= Sidebar Animation ================= */
-
-.sidebar{
-
-    transition:.35s ease;
-
-}
-
-.sidebar.collapsed{
-
-    width:90px;
-
-}
-
-.sidebar.collapsed h3,
-.sidebar.collapsed p,
-.sidebar.collapsed span,
-.sidebar.collapsed .menu-title{
-
-    display:none;
-
-}
-
-.sidebar.collapsed .menu-link,
-.sidebar.collapsed .logout,
-.sidebar.collapsed .sidebar-logo{
-
-    justify-content:center;
-
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 15, 30, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 1090;
+  }
 }

@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import "./UserSidebar.css";
 
@@ -14,11 +15,12 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
+  FaTimes,
 } from "react-icons/fa";
 
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
-const UserSidebar = ({ sidebarOpen }) => {
+const UserSidebar = ({ sidebarOpen, onClose }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -38,6 +40,12 @@ const UserSidebar = ({ sidebarOpen }) => {
     }
   }, [location.pathname]);
 
+  const handleNavigation = () => {
+    if (window.innerWidth <= 768) {
+      onClose();
+    }
+  };
+
   const handleLogout = () => {
     const confirmLogout = window.confirm(
       "Are you sure you want to logout?"
@@ -50,6 +58,7 @@ const UserSidebar = ({ sidebarOpen }) => {
     localStorage.removeItem("name");
     localStorage.removeItem("id");
 
+    onClose();
     navigate("/user-login");
   };
 
@@ -58,10 +67,15 @@ const UserSidebar = ({ sidebarOpen }) => {
 
   return (
     <aside
-      className={`user-sidebar ${sidebarOpen ? "" : "collapsed"}`}
+      className={`user-sidebar ${
+        sidebarOpen ? "" : "collapsed"
+      }`}
     >
+
       {/* Logo */}
+
       <div className="user-sidebar-logo">
+
         <div className="user-logo-icon">
           <FaUniversity />
         </div>
@@ -70,10 +84,23 @@ const UserSidebar = ({ sidebarOpen }) => {
           <h3>LNM University</h3>
           <p>Mithila Student Connect</p>
         </div>
+
+        <button
+          type="button"
+          className="user-sidebar-close"
+          onClick={onClose}
+          aria-label="Close sidebar"
+        >
+          <FaTimes />
+        </button>
+
       </div>
 
       {/* Main */}
-      <div className="user-menu-title">MAIN MENU</div>
+
+      <div className="user-menu-title">
+        MAIN MENU
+      </div>
 
       <ul className="user-menu">
         <li>
@@ -81,6 +108,7 @@ const UserSidebar = ({ sidebarOpen }) => {
             to="/user/user-dashboard"
             className={linkClass}
             title="Dashboard"
+            onClick={handleNavigation}
           >
             <FaTachometerAlt />
             <span>Dashboard</span>
@@ -88,15 +116,20 @@ const UserSidebar = ({ sidebarOpen }) => {
         </li>
       </ul>
 
-      {/* Complaints */}
-      <div className="user-menu-title">GRIEVANCE SERVICES</div>
+      {/* Grievance Services */}
+
+      <div className="user-menu-title">
+        GRIEVANCE SERVICES
+      </div>
 
       <ul className="user-menu">
+
         <li>
           <NavLink
             to="/user/add-complaint"
             className={linkClass}
             title="Submit Complaint"
+            onClick={handleNavigation}
           >
             <FaPlusCircle />
             <span>Submit Complaint</span>
@@ -107,7 +140,9 @@ const UserSidebar = ({ sidebarOpen }) => {
           <button
             type="button"
             className={`user-menu-link complaint-dropdown ${
-              complaintPaths.includes(location.pathname) ? "active" : ""
+              complaintPaths.includes(location.pathname)
+                ? "active"
+                : ""
             }`}
             onClick={() => {
               if (!sidebarOpen) return;
@@ -119,39 +154,58 @@ const UserSidebar = ({ sidebarOpen }) => {
             <span>My Complaints</span>
 
             <div className="dropdown-arrow">
-              {complaintOpen ? <FaChevronDown /> : <FaChevronRight />}
+              {complaintOpen ? (
+                <FaChevronDown />
+              ) : (
+                <FaChevronRight />
+              )}
             </div>
           </button>
 
           {complaintOpen && sidebarOpen && (
             <ul className="user-submenu">
+
               <li>
-                <NavLink to="/user/my-complaints">
+                <NavLink
+                  to="/user/my-complaints"
+                  onClick={handleNavigation}
+                >
                   <FaList />
                   <span>All Complaints</span>
                 </NavLink>
               </li>
 
               <li>
-                <NavLink to="/user/pending">
+                <NavLink
+                  to="/user/pending"
+                  onClick={handleNavigation}
+                >
                   <FaClock />
                   <span>Pending</span>
                 </NavLink>
               </li>
 
               <li>
-                <NavLink to="/user/closed">
+                <NavLink
+                  to="/user/closed"
+                  onClick={handleNavigation}
+                >
                   <FaCheckCircle />
                   <span>Closed</span>
                 </NavLink>
               </li>
+
             </ul>
           )}
         </li>
+
       </ul>
 
       {/* Community */}
-      <div className="user-menu-title">COMMUNITY</div>
+
+      <div className="user-menu-title">
+        COMMUNITY
+      </div>
 
       <ul className="user-menu">
         <li>
@@ -159,6 +213,7 @@ const UserSidebar = ({ sidebarOpen }) => {
             to="/user/discussion"
             className={linkClass}
             title="Discussion Forum"
+            onClick={handleNavigation}
           >
             <FaComments />
             <span>Discussion Forum</span>
@@ -166,15 +221,20 @@ const UserSidebar = ({ sidebarOpen }) => {
         </li>
       </ul>
 
-      {/* Account */}
-      <div className="user-menu-title">ACCOUNT SETTINGS</div>
+      {/* Account Settings */}
+
+      <div className="user-menu-title">
+        ACCOUNT SETTINGS
+      </div>
 
       <ul className="user-menu">
+
         <li>
           <NavLink
             to="/user/profile"
             className={linkClass}
             title="Update Profile"
+            onClick={handleNavigation}
           >
             <FaUser />
             <span>My Profile</span>
@@ -186,14 +246,17 @@ const UserSidebar = ({ sidebarOpen }) => {
             to="/user/change-password"
             className={linkClass}
             title="Change Password"
+            onClick={handleNavigation}
           >
             <FaLock />
             <span>Change Password</span>
           </NavLink>
         </li>
+
       </ul>
 
       {/* Logout */}
+
       <button
         type="button"
         className="user-logout"
@@ -205,10 +268,12 @@ const UserSidebar = ({ sidebarOpen }) => {
       </button>
 
       {/* Footer */}
+
       <div className="user-sidebar-footer">
         <span>LN</span>
         <p>Student Portal</p>
       </div>
+
     </aside>
   );
 };

@@ -1,5 +1,7 @@
+
 import React from "react";
 import "./Sidebar.css";
+
 import {
   FaUniversity,
   FaTachometerAlt,
@@ -12,13 +14,18 @@ import {
   FaComments,
   FaLock,
   FaSignOutAlt,
+  FaChevronDown,
+  FaChevronRight,
+  FaTimes,
 } from "react-icons/fa";
 
 import { NavLink, useNavigate } from "react-router-dom";
-import { FaChevronDown, FaChevronRight } from "react-icons/fa";
-const Sidebar = ({ sidebarOpen }) => {
+
+const Sidebar = ({ sidebarOpen, onClose }) => {
   const navigate = useNavigate();
-const [complainOpen, setComplainOpen] = React.useState(false);
+
+  const [complainOpen, setComplainOpen] = React.useState(false);
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("adminId");
@@ -28,11 +35,22 @@ const [complainOpen, setComplainOpen] = React.useState(false);
     navigate("/admin-login");
   };
 
+  const handleNavigation = () => {
+    if (window.innerWidth <= 768) {
+      onClose();
+    }
+  };
+
   return (
-    <div className={`sidebar ${sidebarOpen ? "" : "collapsed"}`}>
+    <div
+      className={`sidebar ${
+        sidebarOpen ? "sidebar-open" : "collapsed"
+      }`}
+    >
 
       {/* Logo */}
       <div className="sidebar-logo">
+
         <div className="logo-icon">
           <FaUniversity />
         </div>
@@ -41,20 +59,31 @@ const [complainOpen, setComplainOpen] = React.useState(false);
           <h3>LNM University</h3>
           <p>Admin Panel</p>
         </div>
+
+        <button
+          className="sidebar-close-btn"
+          onClick={onClose}
+          aria-label="Close sidebar"
+        >
+          <FaTimes />
+        </button>
+
       </div>
 
       {/* Main */}
       <div className="menu-title">MAIN</div>
 
       <ul className="menu">
-
         <li>
-          <NavLink to="/dashboard" className="menu-link">
+          <NavLink
+            to="/dashboard"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
             <FaTachometerAlt />
             <span>Dashboard</span>
           </NavLink>
         </li>
-
       </ul>
 
       {/* Management */}
@@ -63,89 +92,98 @@ const [complainOpen, setComplainOpen] = React.useState(false);
       <ul className="menu">
 
         <li>
-          <NavLink to="/college-management" className="menu-link">
+          <NavLink
+            to="/college-management"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
             <FaSchool />
             <span>College Management</span>
           </NavLink>
         </li>
 
         <li>
-          <NavLink to="/session-management" className="menu-link">
+          <NavLink
+            to="/session-management"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
             <FaCalendarAlt />
             <span>Session Management</span>
           </NavLink>
         </li>
 
         <li>
-          <NavLink to="/complain-types" className="menu-link">
+          <NavLink
+            to="/complain-types"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
             <FaTags />
             <span>Complain Types</span>
           </NavLink>
         </li>
 
-       <li>
-
-  <div
-    className="menu-link"
-    style={{ cursor: "pointer" }}
-    onClick={() => setComplainOpen(!complainOpen)}
-  >
-
-    <FaFileAlt />
-
-    <span style={{ flex: 1, marginLeft: "10px" }}>
-      Complaints
-    </span>
-
-    {
-      complainOpen ?
-      <FaChevronDown /> :
-      <FaChevronRight />
-    }
-
-  </div>
-
-  {
-    complainOpen && (
-
-      <ul
-        style={{
-          listStyle: "none",
-          paddingLeft: "35px",
-          marginTop: "8px",
-        }}
-      >
-
-        <li style={{ marginBottom: "8px" }}>
-          <NavLink to="/complains">
-            All Complaints
-          </NavLink>
-        </li>
-
-        <li style={{ marginBottom: "8px" }}>
-          <NavLink to="/pending-complaints">
-            Pending Complaints
-          </NavLink>
-        </li>
-
-        <li style={{ marginBottom: "8px" }}>
-          <NavLink to="/not-processed">
-            Not Processed
-          </NavLink>
-        </li>
-
         <li>
-          <NavLink to="/closed-complaints">
-            Closed Complaints
-          </NavLink>
+
+          <div
+            className="menu-link complaint-toggle"
+            onClick={() => setComplainOpen(!complainOpen)}
+          >
+            <FaFileAlt />
+
+            <span>Complaints</span>
+
+            {complainOpen ? (
+              <FaChevronDown />
+            ) : (
+              <FaChevronRight />
+            )}
+          </div>
+
+          {complainOpen && (
+            <ul className="complaint-submenu">
+
+              <li>
+                <NavLink
+                  to="/complains"
+                  onClick={handleNavigation}
+                >
+                  All Complaints
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/pending-complaints"
+                  onClick={handleNavigation}
+                >
+                  Pending Complaints
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/not-processed"
+                  onClick={handleNavigation}
+                >
+                  Not Processed
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
+                  to="/closed-complaints"
+                  onClick={handleNavigation}
+                >
+                  Closed Complaints
+                </NavLink>
+              </li>
+
+            </ul>
+          )}
+
         </li>
-
-      </ul>
-
-    )
-  }
-
-</li>
 
       </ul>
 
@@ -155,14 +193,22 @@ const [complainOpen, setComplainOpen] = React.useState(false);
       <ul className="menu">
 
         <li>
-          <NavLink to="/user-management" className="menu-link">
+          <NavLink
+            to="/user-management"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
             <FaUsers />
             <span>User Management</span>
           </NavLink>
         </li>
 
         <li>
-          <NavLink to="/blocked-users" className="menu-link">
+          <NavLink
+            to="/blocked-users"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
             <FaUserSlash />
             <span>Blocked Users</span>
           </NavLink>
@@ -174,32 +220,39 @@ const [complainOpen, setComplainOpen] = React.useState(false);
       <div className="menu-title">COMMUNITY</div>
 
       <ul className="menu">
-
         <li>
-          <NavLink to="/discussion-forum" className="menu-link">
+          <NavLink
+            to="/discussion-forum"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
             <FaComments />
             <span>Discussion Forum</span>
           </NavLink>
         </li>
-
       </ul>
 
       {/* Account */}
       <div className="menu-title">ACCOUNT</div>
 
       <ul className="menu">
-
-       <li>
-  <NavLink to="/change-ad-password" className="menu-link">
-    <FaLock />
-    <span>Change Password</span>
-  </NavLink>
-</li>
-
+        <li>
+          <NavLink
+            to="/change-ad-password"
+            className="menu-link"
+            onClick={handleNavigation}
+          >
+            <FaLock />
+            <span>Change Password</span>
+          </NavLink>
+        </li>
       </ul>
 
       {/* Logout */}
-      <div className="logout" onClick={handleLogout}>
+      <div
+        className="logout"
+        onClick={handleLogout}
+      >
         <FaSignOutAlt />
         <span>Logout</span>
       </div>

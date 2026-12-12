@@ -1,3 +1,4 @@
+
 .user-navbar {
   position: fixed;
   top: 0;
@@ -145,6 +146,8 @@
   color: #929baa;
   font-size: 10px;
 }
+
+/* Mobile Navbar */
 
 @media (max-width: 768px) {
   .user-navbar,

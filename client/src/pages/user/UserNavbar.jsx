@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { FaBars, FaCalendarAlt, FaUserCircle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
@@ -33,24 +34,31 @@ function UserNavbar({ sidebarOpen, setSidebarOpen }) {
       }`}
     >
       <div className="navbar-left">
+
         <button
           type="button"
           className="menu-btn"
           onClick={() => setSidebarOpen((prev) => !prev)}
           aria-label="Toggle sidebar"
+          aria-expanded={sidebarOpen}
         >
           <FaBars />
         </button>
 
         <div className="navbar-greeting">
-          <h2>{greeting}, {studentName.split(" ")[0]}!</h2>
+          <h2>
+            {greeting}, {studentName.split(" ")[0]}!
+          </h2>
           <p>Welcome to your student portal</p>
         </div>
+
       </div>
 
       <div className="navbar-right">
+
         <div className="navbar-date-time">
           <FaCalendarAlt />
+
           <div>
             <span>
               {time.toLocaleDateString("en-IN", {
@@ -59,6 +67,7 @@ function UserNavbar({ sidebarOpen, setSidebarOpen }) {
                 year: "numeric",
               })}
             </span>
+
             <strong>
               {time.toLocaleTimeString("en-IN", {
                 hour: "2-digit",
@@ -84,6 +93,7 @@ function UserNavbar({ sidebarOpen, setSidebarOpen }) {
             <small>Student Account</small>
           </span>
         </button>
+
       </div>
     </header>
   );
