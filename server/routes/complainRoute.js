@@ -1,7 +1,7 @@
 const express = require("express");
 const routes = express.Router();
 
-const Complain = require("../models/complain");
+const Complain = require("../models/Complain");
 
 // ==========================
 // Register Complaint Type
