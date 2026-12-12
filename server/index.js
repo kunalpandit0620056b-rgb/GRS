@@ -29,10 +29,10 @@
 // mongoDB();
 // // Routes
 // app.use("/api/admin", require("./routes/adminRoute"));
-// app.use("/api/college", require("./routes/collegeRoute"));
+// app.use("/api/college", require("./routes/CollegeRoute"));
 // app.use("/api/session", require("./routes/sessionRoute"));
 // app.use("/api/complain", require("./routes/complainRoute")); // Agar file bani hai to
-// app.use("/api/complaint", require("./routes/complaintRoute"));
+// app.use("/api/complaint", require("./routes/ComplaintRoute"));
 // app.use("/api/user", require("./routes/userRoute"));
 // // app.use("/api/discussion", require("./routes/discussionRoute"));
 // app.use("/api/discussion", require("./routes/discussionRoute"));
@@ -74,3 +74,5 @@ app.use("/api/dashboard", require("./routes/dashboardRoute"));
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+
+

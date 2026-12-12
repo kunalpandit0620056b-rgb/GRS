@@ -1,7 +1,7 @@
 const express = require("express");
 const routes = express.Router();
 
-const Discussion = require("../models/Discussion");
+const Discussion = require("../models/discussion");
 
 // ======================================
 // Add Question
@@ -230,3 +230,4 @@ routes.delete("/:id", async (req, res) => {
 });
 
 module.exports = routes;
+
